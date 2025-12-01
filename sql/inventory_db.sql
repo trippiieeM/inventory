@@ -1,0 +1,27 @@
+CREATE DATABASE IF NOT EXISTS inventory_db;
+USE inventory_db;
+CREATE TABLE users (
+id INT AUTO_INCREMENT PRIMARY KEY,
+username VARCHAR(50) UNIQUE NOT NULL,
+password VARCHAR(255) NOT NULL,
+role ENUM('admin','staff') DEFAULT 'staff',
+created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+INSERT INTO users(username,password,role) VALUES
+('admin','$2y$10$kQe5yxBpcoFUMk1YhIzfSeObBmhIXblzZg1C0s2W4rFGfPR1r5QMe','admin');
+CREATE TABLE products (
+id INT AUTO_INCREMENT PRIMARY KEY,
+name VARCHAR(100) NOT NULL,
+description TEXT,
+quantity INT DEFAULT 0,
+price DECIMAL(10,2) DEFAULT 0.00,
+created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE sales (
+id INT AUTO_INCREMENT PRIMARY KEY,
+product_id INT NOT NULL,
+quantity INT NOT NULL,
+total DECIMAL(10,2) NOT NULL,
+sale_date DATETIME DEFAULT CURRENT_TIMESTAMP,
+FOREIGN KEY(product_id) REFERENCES products(id)
+);
